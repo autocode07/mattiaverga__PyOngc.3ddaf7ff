@@ -54,10 +54,13 @@ def cli():
 def view(name, details):
     """Print out object information."""
     try:
+        dso = ongc.Dso(name)
         if details:
-            click.echo(ongc.printDetails(ongc.Dso(name)))
+            # Show detailed information
+            click.echo(dso.getSummary(details=True))
         else:
-            click.secho(f'{ongc.Dso(name)}', bold=True)
+            # Show summary information
+            click.echo(str(dso))
     except Exception as e:
         click.echo(f'{click.style("ERROR:", fg="red", bold=True)} {e}')
 
