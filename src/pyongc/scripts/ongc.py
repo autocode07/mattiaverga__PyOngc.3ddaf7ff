@@ -64,7 +64,6 @@ def view(name, details):
 
 @cli.command()
 def stats():
-    """Show database statistics."""
     try:
         informations = ongc.stats()
         click.echo(f'\n{click.style("PyONGC version:", bold=True)} {version}')
@@ -76,6 +75,7 @@ def stats():
             click.echo(f'\t{objType:29}-> {objCount}')
     except Exception as e:
         click.echo(f'{click.style("ERROR:", fg="red", bold=True)} {e}')
+    """Show database statistics."""
 
 
 @cli.command()
