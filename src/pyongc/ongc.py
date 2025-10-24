@@ -293,23 +293,6 @@ class Dso(object):
             return 'N/A'
 
     @property
-    def dimensions(self) -> Tuple[Optional[float], Optional[float], Optional[int]]:
-        """Object axes dimensions and position angle.
-
-        Where a value is not available a None type is returned.
-
-                >>> from pyongc.ongc import Dso
-                >>> s = Dso("ngc1")
-                >>> s.dimensions
-                (1.57, 1.07, 112)
-
-        Returns:
-            (MajAx, MinAx, P.A.)
-
-        """
-        return self._majax, self._minax, self._pa
-
-    @property
     def hubble(self) -> str:
         """The Hubble classification of a galaxy.
 
@@ -477,21 +460,6 @@ diameter of 5.5 arcmin ca.')
         return self._parallax
 
     @property
-    def pm_dec(self) -> Optional[float]:
-        """Proper apparent motion in Dec, expressed in milliarcseconds/year.
-
-                >>> from pyongc.ongc import Dso
-                >>> s = Dso("m13")
-                >>> s.pm_dec
-                -2.56
-
-        Returns:
-            Object's apparent motion in Dec or None.
-
-        """
-        return self._pmdec
-
-    @property
     def pm_ra(self) -> Optional[float]:
         """Proper apparent motion in RA, expressed in milliarcseconds/year.
 
@@ -594,21 +562,6 @@ diameter of 5.5 arcmin ca.')
 
         """
         return self._sbrightn
-
-    @property
-    def type(self) -> str:
-        """Object type.
-
-                >>> from pyongc.ongc import Dso
-                >>> s = Dso("ngc1")
-                >>> s.type
-                'Galaxy'
-
-        Returns:
-            string: Object type
-
-        """
-        return self._type
 
     def to_json(self) -> str:
         """Returns object data in JSON format."""
