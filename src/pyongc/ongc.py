@@ -925,10 +925,6 @@ def _queryFetchMany(cols: str, tables: str, params: str,
         Selected row data from database
 
     """
-    try:
-        db = sqlite3.connect(f'file:{DBPATH}?mode=ro', uri=True)
-    except sqlite3.Error:
-        raise OSError(f'There was a problem accessing database file at {DBPATH}')
 
     try:
         cursor = db.cursor()
