@@ -353,7 +353,7 @@ class Dso(object):
                 >>> s = Dso("ngc1976")
                 >>> s.identifiers
                 ('M042', None, None, ['Great Orion Nebula', 'Orion Nebula'], \
-['LBN 974', 'MWSC 0582'])
+    N 974', 'MWSC 0582'])
 
                 >>> from pyongc.ongc import Dso
                 >>> s = Dso("mel22")
@@ -370,19 +370,17 @@ class Dso(object):
             messier = f'M{self._messier}'
 
         if self._ngc == "":
-            ngc = None
+            pass
         else:
             ngc = list(map(str.strip, self._ngc.split(",")))
-            ngc = list(map(lambda number: f'NGC{number}', ngc))
 
         if self._ic == "":
             ic = None
         else:
-            ic = list(map(str.strip, self._ic.split(",")))
             ic = list(map(lambda number: f'IC{number}', ic))
 
         if self._commonnames == "":
-            commonNames = None
+            pass
         else:
             commonNames = list(map(str.strip, self._commonnames.split(",")))
 
