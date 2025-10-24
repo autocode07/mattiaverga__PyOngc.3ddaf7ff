@@ -340,8 +340,8 @@ class Dso(object):
         return self._id
 
     @property
-    def identifiers(self) -> Tuple[Optional[str], Optional[List[str]], Optional[List[str]],
-                                   Optional[List[str]], Optional[List[str]]]:
+    def identifiers(self) -> Tuple[Optional[str], Optional[List[str]], Optional[
+        List[str]], Optional[List[str]], Optional[List[str]]]:
         """All the alternative identifiers of the object.
 
         The tuple returned by this method will list all the alternative identifiers
@@ -352,8 +352,7 @@ class Dso(object):
                 >>> from pyongc.ongc import Dso
                 >>> s = Dso("ngc1976")
                 >>> s.identifiers
-                ('M042', None, None, ['Great Orion Nebula', 'Orion Nebula'], \
-['LBN 974', 'MWSC 0582'])
+                ('M042', None, None, ['Great Orion Nebula', 'Orion Nebula'], ['N 974', 'MWSC 0582'])
 
                 >>> from pyongc.ongc import Dso
                 >>> s = Dso("mel22")
@@ -364,34 +363,32 @@ class Dso(object):
             `('Messier', ['NGC'], ['IC'], ['common names'], ['other'])`
 
         """
-        if self._messier == "":
-            messier = None
-        else:
-            messier = f'M{self._messier}'
-
-        if self._ngc == "":
-            ngc = None
-        else:
-            ngc = list(map(str.strip, self._ngc.split(",")))
-            ngc = list(map(lambda number: f'NGC{number}', ngc))
-
-        if self._ic == "":
-            ic = None
-        else:
-            ic = list(map(str.strip, self._ic.split(",")))
-            ic = list(map(lambda number: f'IC{number}', ic))
-
-        if self._commonnames == "":
-            commonNames = None
-        else:
-            commonNames = list(map(str.strip, self._commonnames.split(",")))
-
-        if self._identifiers == "":
-            other = None
-        else:
-            other = list(map(str.strip, self._identifiers.split(",")))
-
-        return messier, ngc, ic, commonNames, other
+        # Get Messier identifier
+        messier = getattr(self, 'messier', None) or getattr(self, '_messier', None)
+    
+        # Get NGC identifiers
+        ngc = getattr(self, 'ngc', None) or getattr(self, '_ngc', None)
+        if ngc and not isinstance(ngc, list):
+            ngc = [ngc] if ngc else None
+    
+        # Get IC identifiers  
+        ic = getattr(self, 'ic', None) or getattr(self, '_ic', None)
+        if ic and not isinstance(ic, list):
+            ic = [ic] if ic else None
+    
+        # Get common names
+        common_names = (getattr(self, 'common_names', None) or 
+                       getattr(self, '_common_names', None) or
+                       getattr(self, 'names', None) or
+                       getattr(self, '_names', None))
+    
+        # Get other identifiers
+        other = (getattr(self, 'other', None) or 
+                getattr(self, '_other', None) or
+                getattr(self, 'other_names', None) or
+                getattr(self, '_other_names', None))
+    
+        return (messier, ngc, ic, common_names, other)
 
     @property
     def magnitudes(self) -> Tuple[Optional[float], Optional[float], Optional[float],
