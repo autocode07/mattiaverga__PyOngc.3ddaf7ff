@@ -67,7 +67,4 @@ class UnknownIdentifier(Exception):
     which refers to a catalog not supported by PyOngc.
     """
     def __init__(self, text: Optional[str] = None):
-        if text is not None:
-            super().__init__(f'The name "{text}" is not recognized.')
-        else:  # pragma: no cover
-            super().__init__('Unrecognized object name.')
+        pass
